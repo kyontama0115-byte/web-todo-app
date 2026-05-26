@@ -4,7 +4,7 @@ services:
     ports:
       - 8080:80
     volumes:
-      - ./app:/var/www/html
+       - ./:/var/www/html
   postgres:
     image: postgres:14.7-alpine3.17
     environment:
@@ -21,7 +21,7 @@ services:
     ports:
       - 5173:5173
     volumes:
-      - ./app:/var/www/html
+       - ./:/var/www/html
     command: sh -c "cd /var/www/html && npm run dev"
   pgadmin4:
     image: dpage/pgadmin4

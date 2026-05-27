@@ -1,4 +1,16 @@
-FROM php:8.1.2-apache
+FROM php:8.1-apache
+
+# Laravel の public を DocumentRoot にする
+RUN sed -i 's|/var/www/html|/var/www/html/public|g' /etc/apache2/sites-available/000-default.conf
+
+# mod_rewrite 有効化
+RUN a2enmod rewrite
+
+# AllowOverride を有効化
+RUN sed -i 's|AllowOverride None|AllowOverride All|g' /etc/apache2/apache2.conf
+
+
+
 
 ENV LANG C.UTF-8
 ENV COMPOSER_ALLOW_SUPERUSER 1
@@ -6,7 +18,6 @@ ENV COMPOSER_ALLOW_SUPERUSER 1
 EXPOSE 5173
 
 COPY php.ini /usr/local/etc/php/
-COPY *.conf /etc/apache2/sites-enabled/
 
 RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash -
 
@@ -41,4 +52,4 @@ RUN a2enmod rewrite
 
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 
-WORKDIR /var/www/html/app
+WORKDIR /var/www/html

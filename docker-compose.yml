@@ -4,7 +4,8 @@ services:
     ports:
       - 8080:80
     volumes:
-       - ./:/var/www/html
+      - ./app:/var/www/html
+
   postgres:
     image: postgres:14.7-alpine3.17
     environment:
@@ -15,14 +16,16 @@ services:
       - 5432:5432
     volumes:
       - postgresql:/var/lib/postgresql/data
+
   node:
     image: node:lts-alpine
     working_dir: /var/www/html
     ports:
       - 5173:5173
     volumes:
-       - ./:/var/www/html
-    command: sh -c "cd /var/www/html && npm run dev"
+      - ./app:/var/www/html
+    command: sh -c "while :; do sleep 1; done"
+
   pgadmin4:
     image: dpage/pgadmin4
     environment:
@@ -32,5 +35,9 @@ services:
       - postgres
     ports:
       - 8888:80
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+
 volumes:
   postgresql:
+  pgadmin-data:
